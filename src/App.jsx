@@ -957,11 +957,7 @@ function SubmitForm({ onSubmit }) {
             </Field>
           </div>
 
-          <div className="md:col-span-2">
-            <Field label="رقم مرجع مسبق (اختياري)" icon={FileText}>
-              <TextInput value={form.customRefCode} onChange={set("customRefCode")} placeholder="مثال: CP-2026-003 — للطلبات المؤرشفة يدويًا فقط، اتركه فارغًا للطلبات الجديدة" />
-            </Field>
-          </div>
+          
 
           <Field label="مسار التقديم" icon={ListChecks} required>
             <Select value={form.track} onChange={set("track")}>
