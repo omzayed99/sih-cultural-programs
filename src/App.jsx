@@ -96,15 +96,15 @@ const INSTITUTE_LOGO = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAAD+CA
    اعتماد، على خلفية عاجية هادئة. الخط: Tajawal للعناوين، Almarai للنصوص.
 ============================================================================ */
 const C = {
-  deep: "#0B3D3A",
-  deep2: "#124A44",
-  gold: "#B8862E",
-  goldSoft: "#E7D9B8",
-  bg: "#F6F4EC",
+  deep: "#7A5A3A",
+  deep2: "#5C4429",
+  gold: "#7F4025",
+  goldSoft: "#F0DFD5",
+  bg: "#F6F2EB",
   card: "#FFFFFF",
-  ink: "#1E2A24",
-  sub: "#5B6B62",
-  line: "#E3DFCF",
+  ink: "#2B231D",
+  sub: "#7A6A5D",
+  line: "#E6DDD0",
 };
 
 const STATUS_STYLE = {
