@@ -598,12 +598,32 @@ export default function App() {
     setDataError("");
     try {
       const rows = await sbRest("program_requests?select=*&order=created_at.desc", { token: authData.access_token });
-      setRequests((rows || []).map(dbRowToRequest));
+      const mapped = (rows || []).map(dbRowToRequest);
+      setRequests(mapped);
+      await loadNotes(authData, mapped);
     } catch (err) {
       setDataError("تعذّر تحميل الطلبات من قاعدة البيانات: " + err.message);
     } finally {
       setDataLoading(false);
     }
+  }
+
+  async function loadNotes(authData, requestRows) {
+    try {
+      const rows = await sbRest("request_notes?select=*&order=created_at.asc", { token: authData.access_token });
+      const map = {};
+      (rows || []).forEach((n) => {
+        const req = requestRows.find((r) => r.dbId === n.request_id);
+        const key = req ? req.id : n.request_id;
+        if (!map[key]) map[key] = [];
+        map[key].push({ author: n.author_name, text: n.note, date: (n.created_at || "").slice(0, 10) });
+      });
+      setNotesStore(map);
+    } catch (err) {
+      // تحميل الملاحظات ثانوي؛ لا نوقف الواجهة الرئيسية بسببه
+    }
+  }
+
   }
 
   React.useEffect(() => {
@@ -691,13 +711,26 @@ export default function App() {
       setDataError("تعذّر تحديث حالة الطلب في قاعدة البيانات: " + err.message);
     }
   }
-  function addNote(id, text, author) {
-    // ملاحظة: ملاحظات اللجنة لا تزال محفوظة مؤقتًا بالمتصفح فقط (المرحلة القادمة تربطها بقاعدة البيانات)
+ async function addNote(id, text, author) {
+    const today = new Date().toISOString().slice(0, 10);
     setNotesStore((s) => ({
       ...s,
-      [id]: [...(s[id] || []), { author, text, date: new Date().toISOString().slice(0, 10) }],
+      [id]: [...(s[id] || []), { author, text, date: today }],
     }));
+    try {
+      const target = requests.find((r) => r.id === id);
+      if (target?.dbId) {
+        await sbRest("request_notes", {
+          method: "POST",
+          token: session.access_token,
+          body: { request_id: target.dbId, author_id: profile?.id || null, author_name: author, note: text },
+        });
+      }
+    } catch (err) {
+      setDataError("تعذّر حفظ الملاحظة في قاعدة البيانات: " + err.message);
+    }
   }
+
   function addEvaluation(id, evalRec) {
     // ملاحظة: التقييمات لا تزال محفوظة مؤقتًا بالمتصفح فقط (المرحلة القادمة تربطها بقاعدة البيانات)
     setEvalsStore((s) => ({ ...s, [id]: [...(s[id] || []), evalRec] }));
