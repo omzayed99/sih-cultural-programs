@@ -782,7 +782,7 @@ export default function App() {
             <div className="text-left">
               <p className="text-sm font-bold">{profile.full_name}</p>
               <p className="text-xs" style={{ color: C.goldSoft }}>
-                {{ applicant: "مقدم طلب", committee: "عضو لجنة", admin: "مسؤول النظام (مقرر اللجنة)", chair: "رئيس/نائب رئيس اللجنة", comms: "مدير الاتصال الحكومي" }[role] || role}
+                {{ applicant: "مقدم طلب", committee: "عضو لجنة", admin: "مسؤول النظام (مقرر اللجنة)", chair: "رئيس/نائب رئيس اللجنة", comms: "عضو الاتصال الحكومي" }[role] || role}
               </p>
             </div>
             <button
@@ -2136,7 +2136,7 @@ function RatificationQueue({ requests, decisionsStore, onRatify }) {
 
 /* ============================= تقرير نتائج البرنامج الثقافي (ملحق 4) ============================= */
 
-/* ============================= أرشيف تقارير نتائج البرامج (اطّلاع فقط - مدير الاتصال الحكومي) ============================= */
+/* ============================= أرشيف تقارير نتائج البرامج (اطّلاع فقط - عضو الاتصال الحكومي) ============================= */
 
 function ImpactReportsArchive({ requests }) {
   const withReport = requests.filter((r) => r.impactReport);
